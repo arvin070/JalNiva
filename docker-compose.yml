@@ -1,0 +1,141 @@
+# JALNIVA development stack, sized for a 12 GB RAM laptop (~2.8 GB memory ceiling in total).
+name: jalniva
+
+x-backend-env: &backend-env
+  ENVIRONMENT: ${ENVIRONMENT:-development}
+  LOG_LEVEL: ${LOG_LEVEL:-INFO}
+  LOG_FORMAT: ${LOG_FORMAT:-json}
+  CORS_ORIGINS: ${CORS_ORIGINS:-["http://localhost:5173"]}
+  POSTGRES_HOST: db
+  POSTGRES_PORT: 5432
+  POSTGRES_DB: ${POSTGRES_DB:-jalniva}
+  POSTGRES_USER: ${POSTGRES_USER:-jalniva}
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-jalniva}
+  DB_POOL_SIZE: ${DB_POOL_SIZE:-5}
+  DB_MAX_OVERFLOW: ${DB_MAX_OVERFLOW:-5}
+  REDIS_URL: redis://redis:6379/0
+  # M02 authentication
+  JWT_SECRET: ${JWT_SECRET:-dev-only-insecure-jwt-secret-change-me}
+  ACCESS_TOKEN_TTL_MINUTES: ${ACCESS_TOKEN_TTL_MINUTES:-15}
+  REFRESH_TOKEN_TTL_DAYS: ${REFRESH_TOKEN_TTL_DAYS:-7}
+  # M04 data acquisition
+  STORAGE_DIR: /data/storage
+  MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-500}
+  AUTHORIZED_DOWNLOAD_HOSTS: ${AUTHORIZED_DOWNLOAD_HOSTS:-}
+  # M34 assistant language model (none = deterministic answers)
+  LLM_PROVIDER: ${LLM_PROVIDER:-none}
+  LLM_BASE_URL: ${LLM_BASE_URL:-http://host.docker.internal:11434}
+  LLM_MODEL: ${LLM_MODEL:-qwen2.5:3b}
+  LLM_API_KEY: ${LLM_API_KEY:-}
+
+services:
+  db:
+    # PostGIS + pgvector (see infrastructure/postgres/Dockerfile)
+    build: ./infrastructure/postgres
+    image: jalniva-db:16-3.4-pgvector
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-jalniva}
+      POSTGRES_USER: ${POSTGRES_USER:-jalniva}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-jalniva}
+    # Conservative tuning for a laptop; raise for heavy raster work later.
+    command:
+      - postgres
+      - -c
+      - shared_buffers=256MB
+      - -c
+      - effective_cache_size=768MB
+      - -c
+      - work_mem=16MB
+      - -c
+      - maintenance_work_mem=128MB
+      - -c
+      - max_connections=50
+    ports:
+      - "127.0.0.1:${POSTGRES_HOST_PORT:-5433}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./infrastructure/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    mem_limit: 1g
+    restart: unless-stopped
+
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru",
+              "--save", "", "--appendonly", "no"]
+    ports:
+      - "127.0.0.1:${REDIS_HOST_PORT:-6380}:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    mem_limit: 256m
+    restart: unless-stopped
+
+  # One-shot: applies Alembic migrations, then exits.
+  migrate:
+    build: ./backend
+    image: jalniva-backend:latest  # same image as backend: one build serves both
+    environment: *backend-env
+    command: ["alembic", "upgrade", "head"]
+    volumes:
+      - ./backend/alembic:/app/alembic
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+
+  backend:
+    build: ./backend
+    image: jalniva-backend:latest
+    environment: *backend-env
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000",
+              "--reload", "--reload-dir", "app"]
+    ports:
+      - "127.0.0.1:${BACKEND_HOST_PORT:-8000}:8000"
+    volumes:
+      - ./backend/app:/app/app
+      - ./backend/alembic:/app/alembic
+      - storage:/data/storage
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c",
+             "import urllib.request; urllib.request.urlopen('http://localhost:8000/health/live')"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+    # Raster inspection decimates to 1024x1024, so 1 GB covers M04 imports.
+    mem_limit: 1g
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    environment:
+      VITE_API_PROXY_TARGET: http://backend:8000
+      CHOKIDAR_USEPOLLING: ${CHOKIDAR_USEPOLLING:-false}
+    ports:
+      - "127.0.0.1:${FRONTEND_HOST_PORT:-5173}:5173"
+    volumes:
+      - ./frontend/src:/app/src
+      - ./frontend/index.html:/app/index.html
+      - ./frontend/vite.config.ts:/app/vite.config.ts
+    depends_on:
+      backend:
+        condition: service_healthy
+    mem_limit: 512m
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  storage:

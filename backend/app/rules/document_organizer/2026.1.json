@@ -1,0 +1,43 @@
+{
+  "kind": "document_organizer",
+  "version": "2026.1",
+  "status": "provisional_default",
+  "effective_from": "2026-12-23",
+  "authored_by": "JALNIVA built-in templates",
+  "review": "NOT REVIEWED. Keyword lists and package contents are starting points for the office to confirm. Officer designations end in '(verify)': they are not taken from a government order.",
+  "folders": [
+    {"code": "01", "name": "Project Summary", "default_access": "project"},
+    {"code": "02", "name": "Location and GIS Maps", "default_access": "project"},
+    {"code": "03", "name": "Field Survey", "default_access": "project"},
+    {"code": "04", "name": "Hydrology", "default_access": "project"},
+    {"code": "05", "name": "Land Records", "default_access": "restricted"},
+    {"code": "06", "name": "Environmental Assessment", "default_access": "project"},
+    {"code": "07", "name": "Engineering Design", "default_access": "project"},
+    {"code": "08", "name": "Cost and BOQ", "default_access": "project"},
+    {"code": "09", "name": "Government Permissions", "default_access": "project"},
+    {"code": "10", "name": "Official Correspondence", "default_access": "project"},
+    {"code": "11", "name": "Project Reports", "default_access": "project"},
+    {"code": "12", "name": "Approval Records", "default_access": "project"}
+  ],
+  "doc_types": [
+    {"id": "project_summary", "folder": "01", "name": "Project summary / brief", "keywords": ["project summary", "executive summary", "project brief", "project profile", "திட்ட சுருக்கம்", "திட்ட விவரம்"]},
+    {"id": "gis_map", "folder": "02", "name": "Location / GIS map", "keywords": ["location map", "gis", "toposheet", "shapefile", "kml", "geojson", "index map", "site plan", "வரைபடம்", "அமைவிட"], "extensions": [".kml", ".kmz", ".geojson", ".shp", ".gpkg", ".tif", ".tiff"]},
+    {"id": "field_survey", "folder": "03", "name": "Field survey record / photographs", "keywords": ["field survey", "survey report", "level book", "levels", "site inspection", "photograph", "field visit", "கள ஆய்வு", "நில அளவை"]},
+    {"id": "hydrology_report", "folder": "04", "name": "Hydrology / rainfall / runoff", "keywords": ["rainfall", "runoff", "hydrology", "catchment", "discharge", "yield", "மழையளவு", "நீர்ப்பிடிப்பு"]},
+    {"id": "land_record", "folder": "05", "name": "Land record (patta, chitta, adangal, FMB)", "keywords": ["patta", "chitta", "adangal", "fmb", "field measurement book", "a-register", "survey number", "land record", "பட்டா", "சிட்டா", "அடங்கல்", "புல எண்"]},
+    {"id": "environmental", "folder": "06", "name": "Environmental assessment", "keywords": ["environmental", "environment", "forest", "wildlife", "eia", "biodiversity", "சுற்றுச்சூழல்", "வனம்", "வனத்துறை"]},
+    {"id": "design", "folder": "07", "name": "Engineering design / drawings", "keywords": ["design", "drawing", "cross section", "longitudinal section", "crest", "weir", "embankment", "வடிவமைப்பு", "வரைபடம் (வடிவமைப்பு)"]},
+    {"id": "cost_boq", "folder": "08", "name": "Estimate / BOQ / rates", "keywords": ["estimate", "bill of quantities", "boq", "schedule of rates", "abstract of cost", "detailed estimate", "மதிப்பீடு", "மதிப்பீட்டு"]},
+    {"id": "permission", "folder": "09", "name": "Permission / NOC / clearance", "keywords": ["no objection", "noc", "permission", "clearance", "consent", "அனுமதி", "தடையின்மை"]},
+    {"id": "correspondence", "folder": "10", "name": "Official correspondence", "keywords": ["letter", "ref:", "reference:", "sub:", "subject:", "sir,", "madam,", "கடிதம்", "பொருள்:", "பார்வை:", "அனுப்புநர்", "பெறுநர்"]},
+    {"id": "report", "folder": "11", "name": "Project report", "keywords": ["report", "progress report", "completion report", "dpr", "detailed project report", "அறிக்கை"]},
+    {"id": "approval_record", "folder": "12", "name": "Approval record (AA, TS, sanction, proceedings)", "keywords": ["administrative approval", "technical sanction", "g.o.", "government order", "proceedings", "sanction order", "நிர்வாக அனுமதி", "தொழில்நுட்ப அனுமதி", "அரசாணை", "செயல்முறைகள்"]}
+  ],
+  "packages": [
+    {"id": "technical_review", "name": "Technical review", "officer_designation": "Executive Engineer, Water Resources (verify)", "purpose": "Technical scrutiny of the conceptual design and estimate", "required": ["project_summary", "gis_map", "field_survey", "hydrology_report", "design", "cost_boq"], "optional": ["environmental", "report"]},
+    {"id": "land_verification", "name": "Land verification", "officer_designation": "Tahsildar (verify)", "purpose": "Verification of land ownership and classification at the site", "required": ["project_summary", "gis_map", "land_record", "field_survey"], "optional": ["design"]},
+    {"id": "environmental_review", "name": "Environmental review", "officer_designation": "District Forest Officer (verify)", "purpose": "Review of environmental and forest constraints", "required": ["project_summary", "gis_map", "environmental", "design"], "optional": ["field_survey", "hydrology_report"]},
+    {"id": "administrative_approval", "name": "Administrative approval", "officer_designation": "District Collector (verify)", "purpose": "Administrative approval of the work", "required": ["project_summary", "design", "cost_boq", "permission", "report"], "optional": ["approval_record", "land_record"]},
+    {"id": "budget_sanction", "name": "Budget sanction", "officer_designation": "Sanctioning authority (verify)", "purpose": "Release of funds against the approved estimate", "required": ["project_summary", "cost_boq", "approval_record"], "optional": ["report"]}
+  ]
+}

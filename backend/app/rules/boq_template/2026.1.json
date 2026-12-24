@@ -1,0 +1,67 @@
+{
+  "kind": "boq_template",
+  "version": "2026.1",
+  "status": "provisional_default",
+  "effective_from": "2026-12-23",
+  "authored_by": "JALNIVA built-in templates",
+  "review": "NOT REVIEWED. Item lists and formulas are geometric placeholders for an engineer to confirm. Every coefficient (bulking, leads, mix proportions, productivity) has no default and must be entered with its source.",
+  "notice": "PRELIMINARY QUANTITIES for planning. Not a tender BOQ, estimate sanction or construction quantity statement.",
+  "categories": ["site_preparation", "excavation", "earthwork", "materials", "transport", "labour", "machinery", "restoration", "environmental_mitigation"],
+  "parameters": {
+    "working_space_m": {"unit": "m", "description": "Working space beyond the structure on each side"},
+    "bulking_factor": {"unit": "-", "description": "Loose/in-situ volume ratio of excavated soil"},
+    "disposal_lead_km": {"unit": "km", "description": "Haul distance to the disposal site"},
+    "material_lead_km": {"unit": "km", "description": "Haul distance for construction materials"},
+    "material_density_t_per_m3": {"unit": "t/m3", "description": "Density of the structure material"},
+    "cement_bags_per_m3": {"unit": "bags/m3", "description": "Cement per m3 of masonry/concrete, from the adopted specification"},
+    "sand_m3_per_m3": {"unit": "m3/m3", "description": "Sand per m3 of masonry/concrete"},
+    "stone_m3_per_m3": {"unit": "m3/m3", "description": "Stone/aggregate per m3 of masonry/concrete or gabion fill"},
+    "labour_days_per_m3_body": {"unit": "person-days/m3", "description": "Labour norm for the structure body"},
+    "labour_days_per_m3_excavation": {"unit": "person-days/m3", "description": "Labour norm for excavation"},
+    "excavator_output_m3_per_h": {"unit": "m3/h", "description": "Excavator output for the soil class"},
+    "spoil_reuse_fraction": {"unit": "-", "description": "Fraction of pond spoil reused for bunds on site"},
+    "stripping_depth_m": {"unit": "m", "description": "Topsoil stripping depth under an embankment"},
+    "compaction_factor": {"unit": "-", "description": "Loose fill needed per m3 of compacted embankment"},
+    "borrow_lead_km": {"unit": "km", "description": "Haul distance from the borrow area"}
+  },
+  "templates": {
+    "check_dam": [
+      {"code": "SP-1", "category": "site_preparation", "description": "Clearance of footprint and working space", "unit": "m2", "formula": "(base_width_m + 2*working_space_m) * (crest_length_m + 2*working_space_m)"},
+      {"code": "EX-1", "category": "excavation", "description": "Foundation excavation to hard strata", "unit": "m3", "formula": "(base_width_m + 2*working_space_m) * crest_length_m * foundation_depth_to_hard_strata_m"},
+      {"code": "MT-1", "category": "materials", "description": "Structure body ({material_option})", "unit": "m3", "formula": "body_volume_m3"},
+      {"code": "MT-2", "category": "materials", "description": "Cement for masonry/concrete", "unit": "bags", "formula": "body_volume_m3 * cement_bags_per_m3", "when": "material_option in ('masonry', 'concrete')"},
+      {"code": "MT-3", "category": "materials", "description": "Sand for masonry/concrete", "unit": "m3", "formula": "body_volume_m3 * sand_m3_per_m3", "when": "material_option in ('masonry', 'concrete')"},
+      {"code": "MT-4", "category": "materials", "description": "Stone / aggregate / gabion fill", "unit": "m3", "formula": "body_volume_m3 * stone_m3_per_m3"},
+      {"code": "EW-1", "category": "earthwork", "description": "Backfill of working space after foundation", "unit": "m3", "formula": "2 * working_space_m * crest_length_m * foundation_depth_to_hard_strata_m"},
+      {"code": "TR-1", "category": "transport", "description": "Disposal of surplus excavation", "unit": "m3-km", "formula": "(base_width_m * crest_length_m * foundation_depth_to_hard_strata_m) * bulking_factor * disposal_lead_km"},
+      {"code": "TR-2", "category": "transport", "description": "Haulage of structure materials", "unit": "t-km", "formula": "body_volume_m3 * material_density_t_per_m3 * material_lead_km"},
+      {"code": "LB-1", "category": "labour", "description": "Labour for excavation and structure body", "unit": "person-days", "formula": "body_volume_m3 * labour_days_per_m3_body + (base_width_m + 2*working_space_m) * crest_length_m * foundation_depth_to_hard_strata_m * labour_days_per_m3_excavation"},
+      {"code": "MC-1", "category": "machinery", "description": "Excavator hours for foundation excavation", "unit": "h", "formula": "(base_width_m + 2*working_space_m) * crest_length_m * foundation_depth_to_hard_strata_m / excavator_output_m3_per_h"},
+      {"code": "RS-1", "category": "restoration", "description": "Restoration of disturbed working area", "unit": "m2", "formula": "(base_width_m + 2*working_space_m) * (crest_length_m + 2*working_space_m) - base_width_m * crest_length_m"},
+      {"code": "EM-1", "category": "environmental_mitigation", "description": "Silt fence / erosion control around the works", "unit": "m", "formula": "2 * ((base_width_m + 2*working_space_m) + (crest_length_m + 2*working_space_m))"},
+      {"code": "EM-2", "category": "environmental_mitigation", "description": "Measures required by environmental screening (M16)", "unit": "item", "manual": true}
+    ],
+    "farm_pond": [
+      {"code": "SP-1", "category": "site_preparation", "description": "Clearance of pond area and working space", "unit": "m2", "formula": "(top_length_m + 2*working_space_m) * (top_width_m + 2*working_space_m)"},
+      {"code": "EX-1", "category": "excavation", "description": "Pond excavation (prismoidal volume)", "unit": "m3", "formula": "volume_m3"},
+      {"code": "EW-1", "category": "earthwork", "description": "Spoil reused in bunds on site (loose)", "unit": "m3", "formula": "volume_m3 * bulking_factor * spoil_reuse_fraction"},
+      {"code": "MT-1", "category": "materials", "description": "Lining area ({material_option})", "unit": "m2", "formula": "bottom_length_m * bottom_width_m + (top_length_m + bottom_length_m + top_width_m + bottom_width_m) * depth_m * sqrt(1 + side_slope_h_per_v**2)", "when": "material_option != 'unlined'"},
+      {"code": "TR-1", "category": "transport", "description": "Disposal of surplus spoil", "unit": "m3-km", "formula": "volume_m3 * bulking_factor * (1 - spoil_reuse_fraction) * disposal_lead_km"},
+      {"code": "LB-1", "category": "labour", "description": "Labour for excavation", "unit": "person-days", "formula": "volume_m3 * labour_days_per_m3_excavation"},
+      {"code": "MC-1", "category": "machinery", "description": "Excavator hours", "unit": "h", "formula": "volume_m3 / excavator_output_m3_per_h"},
+      {"code": "RS-1", "category": "restoration", "description": "Restoration of working space", "unit": "m2", "formula": "(top_length_m + 2*working_space_m) * (top_width_m + 2*working_space_m) - top_area_m2"},
+      {"code": "EM-1", "category": "environmental_mitigation", "description": "Silt trap / inlet protection", "unit": "item", "manual": true}
+    ],
+    "percolation_tank": [
+      {"code": "SP-1", "category": "site_preparation", "description": "Clearance of embankment seat and working space", "unit": "m2", "formula": "(base_width_m + 2*working_space_m) * (embankment_length_m + 2*working_space_m)"},
+      {"code": "EX-1", "category": "excavation", "description": "Stripping under the embankment", "unit": "m3", "formula": "base_width_m * embankment_length_m * stripping_depth_m"},
+      {"code": "EW-1", "category": "earthwork", "description": "Embankment fill (loose volume to place)", "unit": "m3", "formula": "embankment_volume_m3 * compaction_factor"},
+      {"code": "MT-1", "category": "materials", "description": "Waste weir and pitching (per detailed design)", "unit": "item", "manual": true},
+      {"code": "TR-1", "category": "transport", "description": "Haulage of fill from borrow area", "unit": "m3-km", "formula": "embankment_volume_m3 * compaction_factor * borrow_lead_km"},
+      {"code": "LB-1", "category": "labour", "description": "Labour for stripping and embankment", "unit": "person-days", "formula": "(base_width_m * embankment_length_m * stripping_depth_m + embankment_volume_m3) * labour_days_per_m3_excavation"},
+      {"code": "MC-1", "category": "machinery", "description": "Excavator hours for fill handling", "unit": "h", "formula": "embankment_volume_m3 * compaction_factor / excavator_output_m3_per_h"},
+      {"code": "RS-1", "category": "restoration", "description": "Restoration of borrow area and working space", "unit": "item", "manual": true},
+      {"code": "EM-1", "category": "environmental_mitigation", "description": "Erosion protection of embankment slopes", "unit": "m2", "formula": "embankment_length_m * embankment_height_m * (sqrt(1 + upstream_slope_h_per_v**2) + sqrt(1 + downstream_slope_h_per_v**2))"}
+    ]
+  }
+}

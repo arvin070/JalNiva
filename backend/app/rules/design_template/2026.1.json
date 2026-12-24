@@ -1,0 +1,80 @@
+{
+  "kind": "design_template",
+  "version": "2026.1",
+  "status": "provisional_default",
+  "effective_from": "2026-12-23",
+  "authored_by": "JALNIVA built-in templates",
+  "review": "NOT REVIEWED. Field lists and plausibility ranges are placeholders for an engineer to confirm. Only mensuration (geometry) calculations run from this unreviewed version; engineering calculations run only from an engineer-approved version.",
+  "notice": "CONCEPTUAL ONLY — NOT FOR CONSTRUCTION. No structural design, stability check or safety certification is produced.",
+  "templates": {
+    "check_dam": {
+      "label": "Check dam (conceptual)",
+      "fields": [
+        {"id": "bed_level_m", "group": "site_geometry", "dimension": "length", "required": true, "range": [-50, 3000], "description": "Stream bed level at the axis (survey datum)"},
+        {"id": "stream_width_m", "group": "survey_measurements", "dimension": "length", "required": true, "range": [0.5, 200], "description": "Surveyed channel width at the axis"},
+        {"id": "bank_height_m", "group": "survey_measurements", "dimension": "length", "required": true, "range": [0.1, 30], "description": "Surveyed bank height above bed"},
+        {"id": "upstream_sections", "group": "survey_measurements", "dimension": "section_list", "required": false, "description": "Surveyed cross-sections upstream: [{chainage_m, area_m2}] wetted area below the proposed crest level"},
+        {"id": "foundation_strata", "group": "foundation", "dimension": "text", "required": true, "description": "Strata observed in trial pits/borings"},
+        {"id": "foundation_depth_to_hard_strata_m", "group": "foundation", "dimension": "length", "required": true, "range": [0, 30]},
+        {"id": "material_option", "group": "materials", "dimension": "choice", "required": true, "choices": ["masonry", "concrete", "gabion", "earthen_with_masonry_weir"]},
+        {"id": "crest_length_m", "group": "conceptual_dimensions", "dimension": "length", "required": true, "range": [0.5, 300]},
+        {"id": "weir_height_m", "group": "conceptual_dimensions", "dimension": "length", "required": true, "range": [0.2, 15]},
+        {"id": "crest_width_m", "group": "conceptual_dimensions", "dimension": "length", "required": true, "range": [0.1, 20]},
+        {"id": "upstream_slope_h_per_v", "group": "conceptual_dimensions", "dimension": "ratio", "required": true, "range": [0, 10]},
+        {"id": "downstream_slope_h_per_v", "group": "conceptual_dimensions", "dimension": "ratio", "required": true, "range": [0, 10]},
+        {"id": "weir_coefficient", "group": "conceptual_dimensions", "dimension": "dimensionless", "required": false, "range": [0.5, 3.0], "description": "Discharge coefficient chosen by the engineer (SI units)"},
+        {"id": "head_over_crest_m", "group": "conceptual_dimensions", "dimension": "length", "required": false, "range": [0, 10]}
+      ],
+      "calculations": [
+        {"id": "base_width_m", "class": "geometric", "method": "trapezoid: crest width + (upstream + downstream slope) × weir height", "reference": "Plane geometry of a trapezoidal section"},
+        {"id": "section_area_m2", "class": "geometric", "method": "(crest width + base width) / 2 × weir height", "reference": "Area of a trapezium"},
+        {"id": "body_volume_m3", "class": "geometric", "method": "section area × crest length (prismatic approximation)", "reference": "Volume of a prism"},
+        {"id": "storage_m3", "class": "geometric", "method": "average-end-area between surveyed upstream sections", "reference": "Average end area method (surveying)"},
+        {"id": "weir_discharge_m3s", "class": "engineering", "method": "Q = C × L × H^1.5 with engineer-chosen C", "reference": "Weir discharge equation; coefficient and applicability to be approved by the engineer"}
+      ],
+      "drawing": "check_dam_section"
+    },
+    "farm_pond": {
+      "label": "Farm pond (conceptual)",
+      "fields": [
+        {"id": "ground_level_m", "group": "site_geometry", "dimension": "length", "required": true, "range": [-50, 3000]},
+        {"id": "ground_slope_percent", "group": "survey_measurements", "dimension": "percent", "required": true, "range": [0, 30]},
+        {"id": "soil_description", "group": "foundation", "dimension": "text", "required": true, "description": "Soil observed in test pits"},
+        {"id": "material_option", "group": "materials", "dimension": "choice", "required": true, "choices": ["unlined", "clay_lined", "geomembrane_lined", "stone_pitched"]},
+        {"id": "top_length_m", "group": "conceptual_dimensions", "dimension": "length", "required": true, "range": [3, 200]},
+        {"id": "top_width_m", "group": "conceptual_dimensions", "dimension": "length", "required": true, "range": [3, 200]},
+        {"id": "depth_m", "group": "conceptual_dimensions", "dimension": "length", "required": true, "range": [0.5, 10]},
+        {"id": "side_slope_h_per_v", "group": "conceptual_dimensions", "dimension": "ratio", "required": true, "range": [0.5, 5]}
+      ],
+      "calculations": [
+        {"id": "bottom_length_m", "class": "geometric", "method": "top length − 2 × side slope × depth", "reference": "Frustum geometry"},
+        {"id": "bottom_width_m", "class": "geometric", "method": "top width − 2 × side slope × depth", "reference": "Frustum geometry"},
+        {"id": "volume_m3", "class": "geometric", "method": "prismoidal formula: d/6 × (A_top + 4 A_mid + A_bottom)", "reference": "Prismoidal formula (mensuration)"},
+        {"id": "top_area_m2", "class": "geometric", "method": "top length × top width", "reference": "Area of a rectangle"}
+      ],
+      "drawing": "farm_pond_section"
+    },
+    "percolation_tank": {
+      "label": "Percolation tank embankment (conceptual)",
+      "fields": [
+        {"id": "bed_level_m", "group": "site_geometry", "dimension": "length", "required": true, "range": [-50, 3000]},
+        {"id": "storage_contours", "group": "survey_measurements", "dimension": "contour_list", "required": true, "description": "Surveyed water-spread areas: [{level_m, area_m2}] up to the proposed full level"},
+        {"id": "foundation_strata", "group": "foundation", "dimension": "text", "required": true},
+        {"id": "infiltration_test_mm_h", "group": "foundation", "dimension": "rate", "required": false, "range": [0, 1000]},
+        {"id": "material_option", "group": "materials", "dimension": "choice", "required": true, "choices": ["homogeneous_earthen", "zoned_earthen", "earthen_with_masonry_waste_weir"]},
+        {"id": "embankment_length_m", "group": "conceptual_dimensions", "dimension": "length", "required": true, "range": [5, 2000]},
+        {"id": "embankment_height_m", "group": "conceptual_dimensions", "dimension": "length", "required": true, "range": [0.5, 15]},
+        {"id": "top_width_m", "group": "conceptual_dimensions", "dimension": "length", "required": true, "range": [0.5, 15]},
+        {"id": "upstream_slope_h_per_v", "group": "conceptual_dimensions", "dimension": "ratio", "required": true, "range": [1, 6]},
+        {"id": "downstream_slope_h_per_v", "group": "conceptual_dimensions", "dimension": "ratio", "required": true, "range": [1, 6]}
+      ],
+      "calculations": [
+        {"id": "base_width_m", "class": "geometric", "method": "top width + (upstream + downstream slope) × height", "reference": "Plane geometry of a trapezoidal section"},
+        {"id": "section_area_m2", "class": "geometric", "method": "(top width + base width) / 2 × height", "reference": "Area of a trapezium"},
+        {"id": "embankment_volume_m3", "class": "geometric", "method": "section area × embankment length (prismatic approximation)", "reference": "Volume of a prism"},
+        {"id": "storage_m3", "class": "geometric", "method": "average-end-area between surveyed contour areas", "reference": "Average end area method (surveying)"}
+      ],
+      "drawing": "embankment_section"
+    }
+  }
+}

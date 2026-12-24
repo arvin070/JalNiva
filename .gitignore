@@ -1,0 +1,19 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+node_modules/
+dist/
+*.tsbuildinfo
+# Large or licensed data never goes in git; see datasets/README.md
+datasets/raw/*
+datasets/processed/*
+datasets/storage/
+!datasets/**/.gitkeep
+reports/output/
+models/artifacts/
+.env.production
+infrastructure/nginx/certs/*.pem
+reports/*.local.*

@@ -1,0 +1,56 @@
+{
+  "kind": "environmental_screening",
+  "version": "2026.1",
+  "status": "provisional_default",
+  "effective_from": "2026-12-23",
+  "authored_by": "JALNIVA built-in defaults",
+  "review": "NOT REVIEWED. Screening rules only. Legal references name the governing instruments; confirm the current text, notifications and boundaries with the competent authority. Buffers are JALNIVA screening distances, not legal limits.",
+  "actions": {
+    "prohibited_without_clearance": {"weight": 1.0, "blocking": true},
+    "clearance_required": {"weight": 0.8, "blocking": false},
+    "review_required": {"weight": 0.5, "blocking": false},
+    "note": {"weight": 0.2, "blocking": false}
+  },
+  "categories": {
+    "protected_area": {
+      "action": "prohibited_without_clearance", "buffer_m": 0,
+      "references": [{"instrument": "Wild Life (Protection) Act, 1972", "note": "Activities in sanctuaries and national parks need permission of the competent wildlife authorities."}],
+      "review": "Wildlife / forest department and State Board for Wildlife"
+    },
+    "forest": {
+      "action": "clearance_required", "buffer_m": 0,
+      "references": [{"instrument": "Forest (Conservation) Act, 1980, as amended (Van (Sanrakshan Evam Samvardhan) Adhiniyam, 1980)", "note": "Use of forest land for non-forest purposes needs prior central government approval."}],
+      "review": "Forest department (District Forest Officer)"
+    },
+    "eco_restriction": {
+      "action": "review_required", "buffer_m": 0,
+      "references": [{"instrument": "Eco-sensitive zone and other notifications under the Environment (Protection) Act, 1986", "note": "Check the specific notification for permitted and regulated activities."}],
+      "review": "District environmental authority"
+    },
+    "wetland": {
+      "action": "review_required", "buffer_m": 50,
+      "references": [{"instrument": "Wetlands (Conservation and Management) Rules, 2017", "note": "Notified wetlands have restricted activities; check the State Wetland Authority list."}],
+      "review": "State Wetland Authority"
+    },
+    "water_body": {
+      "action": "review_required", "buffer_m": 20,
+      "references": [{"instrument": "State water-body and tank protection orders (verify locally)", "note": "Structures must not encroach on or reduce existing tanks, ponds and channels."}],
+      "review": "Water Resources Department / tank owner (e.g. Panchayat)"
+    },
+    "sensitive_habitat": {
+      "action": "review_required", "buffer_m": 100,
+      "references": [{"instrument": "Biological Diversity Act, 2002", "note": "Consult the Biodiversity Management Committee for recorded habitats."}],
+      "review": "Biodiversity Management Committee / forest department"
+    },
+    "coastal_regulation": {
+      "action": "review_required", "buffer_m": 0,
+      "references": [{"instrument": "Coastal Regulation Zone Notification, 2019 (under the Environment (Protection) Act, 1986)", "note": "Check the approved Coastal Zone Management Plan."}],
+      "review": "State Coastal Zone Management Authority"
+    },
+    "agriculture": {
+      "action": "note", "buffer_m": 0,
+      "references": [{"instrument": "Local land-use policy (verify)", "note": "Loss of cultivated land needs owner consent and may need compensation."}],
+      "review": "Agriculture department / landowners"
+    }
+  }
+}

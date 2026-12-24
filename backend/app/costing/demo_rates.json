@@ -1,0 +1,26 @@
+{
+  "name": "DEMONSTRATION rates (illustrative, not from any schedule)",
+  "authority": "None — JALNIVA demonstration data",
+  "region": "DEMONSTRATION",
+  "reference": "DEMONSTRATION — no government schedule, order or quotation",
+  "notice": "DEMONSTRATION RATES. Round illustrative numbers chosen only so that the cost workflow can be shown end to end. They are NOT current government rates, NOT derived from any Schedule of Rates and NOT quotations. Never use them for an estimate, sanction or tender.",
+  "items": [
+    {"code": "DEMO-CW-1", "description": "DEMONSTRATION: clearance of site", "category": "civil_works", "unit": "m2", "rate": 10},
+    {"code": "DEMO-CW-2", "description": "DEMONSTRATION: excavation in ordinary soil", "category": "civil_works", "unit": "m3", "rate": 100},
+    {"code": "DEMO-CW-3", "description": "DEMONSTRATION: backfilling and compaction", "category": "civil_works", "unit": "m3", "rate": 50},
+    {"code": "DEMO-CW-4", "description": "DEMONSTRATION: embankment fill placed", "category": "civil_works", "unit": "m3", "rate": 100},
+    {"code": "DEMO-MT-1", "description": "DEMONSTRATION: structure body (masonry / concrete)", "category": "materials", "unit": "m3", "rate": 1000, "includes": ["labour"]},
+    {"code": "DEMO-MT-2", "description": "DEMONSTRATION: cement", "category": "materials", "unit": "bags", "rate": 100},
+    {"code": "DEMO-MT-3", "description": "DEMONSTRATION: sand", "category": "materials", "unit": "m3", "rate": 500},
+    {"code": "DEMO-MT-4", "description": "DEMONSTRATION: stone / aggregate", "category": "materials", "unit": "m3", "rate": 500},
+    {"code": "DEMO-MT-5", "description": "DEMONSTRATION: lining", "category": "materials", "unit": "m2", "rate": 100},
+    {"code": "DEMO-TR-1", "description": "DEMONSTRATION: haulage of earth", "category": "transport", "unit": "m3-km", "rate": 10},
+    {"code": "DEMO-TR-2", "description": "DEMONSTRATION: haulage of materials", "category": "transport", "unit": "t-km", "rate": 10},
+    {"code": "DEMO-LB-1", "description": "DEMONSTRATION: unskilled labour", "category": "labour", "unit": "person-days", "rate": 500},
+    {"code": "DEMO-MC-1", "description": "DEMONSTRATION: excavator hire", "category": "machinery", "unit": "h", "rate": 1000},
+    {"code": "DEMO-MG-1", "description": "DEMONSTRATION: restoration / turfing", "category": "mitigation", "unit": "m2", "rate": 10},
+    {"code": "DEMO-MG-2", "description": "DEMONSTRATION: silt fence", "category": "mitigation", "unit": "m", "rate": 100},
+    {"code": "DEMO-MG-3", "description": "DEMONSTRATION: lump-sum mitigation item", "category": "mitigation", "unit": "item", "rate": 10000},
+    {"code": "DEMO-LD-1", "description": "DEMONSTRATION: land value", "category": "land", "unit": "m2", "rate": 100}
+  ]
+}

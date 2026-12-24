@@ -1,0 +1,26 @@
+{
+  "kind": "feasibility_decision",
+  "version": "2026.1",
+  "status": "provisional_default",
+  "effective_from": "2026-12-23",
+  "authored_by": "JALNIVA built-in defaults",
+  "review": "NOT REVIEWED. Decision thresholds are planning defaults to be confirmed by the project's decision-makers.",
+  "required_evidence": ["structure_recommendation", "hazard_screening"],
+  "recommended_evidence": ["environmental_screening", "land_analysis", "permission_checklist", "mcda"],
+  "critical_hazards": {
+    "check_dam": ["flood", "landslide", "downstream_exposure"],
+    "percolation_tank": ["flood", "landslide", "downstream_exposure"],
+    "farm_pond": ["flood", "landslide"],
+    "recharge_structure": ["flood", "coastal_salinity"]
+  },
+  "hazard_block_categories": ["high", "very_high"],
+  "hard_constraints": [
+    {"id": "HC-LAND-DISPUTED", "label": "Land recorded as disputed", "source": "land_analysis", "test": "land_status_disputed"},
+    {"id": "HC-ENV-BLOCKING", "label": "Overlaps an area where works are prohibited without clearance", "source": "environmental_screening", "test": "env_blocking"},
+    {"id": "HC-PERMIT-REJECTED", "label": "A required permission was recorded as rejected by an officer", "source": "permission_checklist", "test": "permission_rejected"},
+    {"id": "HC-TECH-NOT-SUITABLE", "label": "Structure type rejected by required engineering rules", "source": "structure_recommendation", "test": "m12_not_suitable"}
+  ],
+  "recommend_min_score": 60,
+  "alternatives_radius_m": 1000,
+  "alternatives_max": 5
+}

@@ -1,0 +1,92 @@
+{
+  "kind": "execution_template",
+  "version": "2026.1",
+  "status": "provisional_default",
+  "effective_from": "2026-12-23",
+  "authored_by": "JALNIVA built-in templates",
+  "review": "NOT REVIEWED. Task lists, dependencies and maintenance activities are placeholders for the executing engineer to confirm. Every output rate, lead time, crew size and calendar has no default and must be entered with its source.",
+  "notice": "PRELIMINARY EXECUTION PLAN for planning. Not a work programme approved under a contract, a technical sanction or a construction schedule certified by an engineer.",
+  "parameters": {
+    "working_weekdays": {"unit": "list of 0-6 (Mon=0)", "description": "Days of the week on which site work is done"},
+    "holidays": {"unit": "list of dates", "description": "Non-working dates (public holidays, local festivals)"},
+    "restricted_months": {"unit": "list of 1-12", "description": "Months in which season-sensitive site work cannot proceed (e.g. monsoon)"},
+    "labour_availability_by_month": {"unit": "month -> fraction 0-1", "description": "Share of the planned crew available in each month (e.g. lower in harvest months)"},
+    "labour_pool_persons": {"unit": "persons/day", "description": "Labour available to the work on a day, for the over-allocation check"},
+    "machines_available": {"unit": "machines", "description": "Excavators / machines available for the work"},
+    "output_clearance_m2_per_day": {"unit": "m2/day", "description": "Clearance output of the crew"},
+    "output_excavation_m3_per_day": {"unit": "m3/day", "description": "Excavation output per machine-day"},
+    "output_body_m3_per_day": {"unit": "m3/day", "description": "Masonry / concrete / gabion output of the crew"},
+    "output_lining_m2_per_day": {"unit": "m2/day", "description": "Lining output of the crew"},
+    "output_backfill_m3_per_day": {"unit": "m3/day", "description": "Backfill / bund / embankment output"},
+    "output_restoration_m2_per_day": {"unit": "m2/day", "description": "Restoration / turfing / pitching output"},
+    "crew_general_persons": {"unit": "persons/day", "description": "Crew on clearance, backfill and restoration"},
+    "crew_masonry_persons": {"unit": "persons/day", "description": "Crew on the structure body or lining"},
+    "duration_days_mobilisation": {"unit": "working days", "description": "Mobilisation and setting out"},
+    "duration_days_curing": {"unit": "calendar days", "description": "Curing / settling before loading"},
+    "duration_days_inlet_works": {"unit": "working days", "description": "Inlet, silt trap or waste weir"},
+    "lead_time_days_materials": {"unit": "calendar days", "description": "Procurement lead time for construction materials"},
+    "lead_time_days_lining": {"unit": "calendar days", "description": "Procurement lead time for lining material"},
+    "desilting_interval_years": {"unit": "years", "description": "Interval between desilting operations"},
+    "major_inspection_interval_years": {"unit": "years", "description": "Interval between detailed structural inspections"}
+  },
+  "budget_stages": "Each task names a release stage; stage dates and amounts are entered by the officer with their source.",
+  "templates": {
+    "check_dam": {
+      "tasks": [
+        {"id": "MOB", "name": "Mobilisation and setting out", "kind": "fixed", "duration_param": "duration_days_mobilisation", "calendar": "working", "construction": true, "stage": 1, "crew_param": "crew_general_persons"},
+        {"id": "PRC", "name": "Procurement of cement, sand and stone", "kind": "procurement", "duration_param": "lead_time_days_materials", "calendar": "calendar", "construction": false, "stage": 1, "materials": ["MT-2", "MT-3", "MT-4"]},
+        {"id": "CLR", "name": "Site clearance", "kind": "work", "boq": "SP-1", "output_param": "output_clearance_m2_per_day", "construction": true, "season": true, "stage": 1, "crew_param": "crew_general_persons", "depends": ["MOB"], "cost_codes": ["SP-1"]},
+        {"id": "EXC", "name": "Foundation excavation to hard strata", "kind": "work", "boq": "EX-1", "output_param": "output_excavation_m3_per_day", "per_machine": true, "construction": true, "season": true, "stage": 1, "depends": ["CLR"], "cost_codes": ["EX-1", "MC-1"]},
+        {"id": "IN1", "name": "Foundation inspection", "kind": "milestone", "inspection": true, "construction": true, "stage": 1, "depends": ["EXC"]},
+        {"id": "BOD", "name": "Structure body", "kind": "work", "boq": "MT-1", "output_param": "output_body_m3_per_day", "construction": true, "season": true, "stage": 2, "crew_param": "crew_masonry_persons", "depends": ["IN1", "PRC"], "cost_codes": ["MT-1", "MT-2", "MT-3", "MT-4", "LB-1", "TR-2"]},
+        {"id": "CUR", "name": "Curing", "kind": "fixed", "duration_param": "duration_days_curing", "calendar": "calendar", "construction": true, "stage": 2, "depends": ["BOD"]},
+        {"id": "BKF", "name": "Backfill of working space", "kind": "work", "boq": "EW-1", "output_param": "output_backfill_m3_per_day", "construction": true, "season": true, "stage": 2, "crew_param": "crew_general_persons", "depends": ["CUR"], "cost_codes": ["EW-1", "TR-1"]},
+        {"id": "RST", "name": "Restoration and erosion control", "kind": "work", "boq": "RS-1", "output_param": "output_restoration_m2_per_day", "construction": true, "season": true, "stage": 2, "crew_param": "crew_general_persons", "depends": ["BKF"], "cost_codes": ["RS-1", "EM-1", "EM-2"]},
+        {"id": "IN2", "name": "Completion inspection", "kind": "milestone", "inspection": true, "construction": true, "stage": 2, "depends": ["RST"]}
+      ],
+      "maintenance": [
+        {"id": "M-PRE", "activity": "Pre-monsoon check: clear vents/spillway, repair minor damage", "timing": "before_restricted", "every_years": 1},
+        {"id": "M-POST", "activity": "Post-monsoon inspection: scour, seepage, silt level", "timing": "after_restricted", "every_years": 1},
+        {"id": "M-DSL", "activity": "Desilting of the storage area", "timing": "before_restricted", "every_years_param": "desilting_interval_years"},
+        {"id": "M-STR", "activity": "Detailed structural inspection by an engineer", "timing": "after_restricted", "every_years_param": "major_inspection_interval_years"}
+      ]
+    },
+    "farm_pond": {
+      "tasks": [
+        {"id": "MOB", "name": "Mobilisation and setting out", "kind": "fixed", "duration_param": "duration_days_mobilisation", "calendar": "working", "construction": true, "stage": 1, "crew_param": "crew_general_persons"},
+        {"id": "PRL", "name": "Procurement of lining material", "kind": "procurement", "duration_param": "lead_time_days_lining", "calendar": "calendar", "construction": false, "stage": 1, "materials": ["MT-1"], "when_boq": "MT-1"},
+        {"id": "CLR", "name": "Site clearance", "kind": "work", "boq": "SP-1", "output_param": "output_clearance_m2_per_day", "construction": true, "season": true, "stage": 1, "crew_param": "crew_general_persons", "depends": ["MOB"], "cost_codes": ["SP-1"]},
+        {"id": "EXC", "name": "Pond excavation", "kind": "work", "boq": "EX-1", "output_param": "output_excavation_m3_per_day", "per_machine": true, "construction": true, "season": true, "stage": 1, "depends": ["CLR"], "cost_codes": ["EX-1", "MC-1", "LB-1"]},
+        {"id": "IN1", "name": "Excavation inspection (levels and slopes)", "kind": "milestone", "inspection": true, "construction": true, "stage": 1, "depends": ["EXC"]},
+        {"id": "LIN", "name": "Lining", "kind": "work", "boq": "MT-1", "output_param": "output_lining_m2_per_day", "construction": true, "season": true, "stage": 2, "crew_param": "crew_masonry_persons", "depends": ["IN1", "PRL"], "cost_codes": ["MT-1"], "when_boq": "MT-1"},
+        {"id": "BND", "name": "Bund formation with spoil", "kind": "work", "boq": "EW-1", "output_param": "output_backfill_m3_per_day", "construction": true, "season": true, "stage": 2, "crew_param": "crew_general_persons", "depends": ["IN1"], "cost_codes": ["EW-1", "TR-1"]},
+        {"id": "INL", "name": "Inlet and silt trap", "kind": "fixed", "duration_param": "duration_days_inlet_works", "calendar": "working", "construction": true, "season": true, "stage": 2, "depends": ["BND"], "cost_codes": ["EM-1"]},
+        {"id": "RST", "name": "Restoration of working space", "kind": "work", "boq": "RS-1", "output_param": "output_restoration_m2_per_day", "construction": true, "season": true, "stage": 2, "crew_param": "crew_general_persons", "depends": ["INL", "LIN"], "cost_codes": ["RS-1"]},
+        {"id": "IN2", "name": "Completion inspection", "kind": "milestone", "inspection": true, "construction": true, "stage": 2, "depends": ["RST"]}
+      ],
+      "maintenance": [
+        {"id": "M-PRE", "activity": "Pre-monsoon: clean inlet and silt trap, check bunds", "timing": "before_restricted", "every_years": 1},
+        {"id": "M-POST", "activity": "Post-monsoon inspection: bund erosion, lining damage, silt", "timing": "after_restricted", "every_years": 1},
+        {"id": "M-DSL", "activity": "Desilting of the pond", "timing": "before_restricted", "every_years_param": "desilting_interval_years"}
+      ]
+    },
+    "percolation_tank": {
+      "tasks": [
+        {"id": "MOB", "name": "Mobilisation and setting out", "kind": "fixed", "duration_param": "duration_days_mobilisation", "calendar": "working", "construction": true, "stage": 1, "crew_param": "crew_general_persons"},
+        {"id": "CLR", "name": "Clearance of embankment seat", "kind": "work", "boq": "SP-1", "output_param": "output_clearance_m2_per_day", "construction": true, "season": true, "stage": 1, "crew_param": "crew_general_persons", "depends": ["MOB"], "cost_codes": ["SP-1"]},
+        {"id": "STR", "name": "Stripping under the embankment", "kind": "work", "boq": "EX-1", "output_param": "output_excavation_m3_per_day", "per_machine": true, "construction": true, "season": true, "stage": 1, "depends": ["CLR"], "cost_codes": ["EX-1"]},
+        {"id": "IN1", "name": "Foundation (seat) inspection", "kind": "milestone", "inspection": true, "construction": true, "stage": 1, "depends": ["STR"]},
+        {"id": "EMB", "name": "Embankment in layers", "kind": "work", "boq": "EW-1", "output_param": "output_backfill_m3_per_day", "construction": true, "season": true, "stage": 2, "crew_param": "crew_general_persons", "depends": ["IN1"], "cost_codes": ["EW-1", "TR-1", "LB-1", "MC-1"]},
+        {"id": "WWR", "name": "Waste weir and pitching", "kind": "fixed", "duration_param": "duration_days_inlet_works", "calendar": "working", "construction": true, "season": true, "stage": 2, "depends": ["IN1"], "cost_codes": ["MT-1"]},
+        {"id": "SLP", "name": "Slope protection", "kind": "work", "boq": "EM-1", "output_param": "output_restoration_m2_per_day", "construction": true, "season": true, "stage": 2, "crew_param": "crew_general_persons", "depends": ["EMB"], "cost_codes": ["EM-1", "RS-1"]},
+        {"id": "IN2", "name": "Completion inspection", "kind": "milestone", "inspection": true, "construction": true, "stage": 2, "depends": ["SLP", "WWR"]}
+      ],
+      "maintenance": [
+        {"id": "M-PRE", "activity": "Pre-monsoon: waste weir clear, embankment crest and slopes", "timing": "before_restricted", "every_years": 1},
+        {"id": "M-POST", "activity": "Post-monsoon inspection: seepage, slips, silt level", "timing": "after_restricted", "every_years": 1},
+        {"id": "M-DSL", "activity": "Desilting of the tank bed", "timing": "before_restricted", "every_years_param": "desilting_interval_years"},
+        {"id": "M-STR", "activity": "Detailed embankment inspection by an engineer", "timing": "after_restricted", "every_years_param": "major_inspection_interval_years"}
+      ]
+    }
+  }
+}

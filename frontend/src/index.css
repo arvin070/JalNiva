@@ -1,0 +1,36 @@
+@import "tailwindcss";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+/* JALNIVA palette: deep navy, teal, white, and status colours that always ship with an
+   icon and a text label (never colour alone). Contrast checked against white. */
+@theme {
+  --color-navy-950: #071a33;
+  --color-navy-900: #0b2545;
+  --color-navy-800: #13315c;
+  --color-navy-700: #1d4477;
+  --color-navy-100: #e3ebf5;
+  --color-navy-50: #f2f6fb;
+  --color-teal-800: #0c5f59;
+  --color-teal-700: #0f766e;
+  --color-teal-500: #14b8a6;
+  --color-teal-100: #ccf2ee;
+  --color-good: #1a7f37;
+  --color-good-bg: #e6f4ea;
+  --color-warn: #8a5a00;
+  --color-warn-bg: #fff4d6;
+  --color-serious: #b54708;
+  --color-serious-bg: #fdeadc;
+  --color-critical: #b42318;
+  --color-critical-bg: #fde8e7;
+  --color-info: #1d4477;
+  --color-info-bg: #e3ebf5;
+}
+
+body {
+  @apply bg-navy-50 text-slate-900;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-teal-500);
+  outline-offset: 2px;
+}

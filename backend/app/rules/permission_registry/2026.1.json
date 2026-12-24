@@ -1,0 +1,129 @@
+{
+  "kind": "permission_registry",
+  "version": "2026.1",
+  "status": "provisional_default",
+  "effective_from": "2026-12-23",
+  "jurisdiction_scope": "Tamil Nadu, India",
+  "authored_by": "JALNIVA built-in template",
+  "review": "TEMPLATE ONLY. Every rule is an unverified potential requirement. Instruments are named only where the governing law is known; where no source is given, an authorised officer must supply the official source before the rule can be marked verified. Officer designations are indicative and marked '(verify)'. No contacts, fees, timelines or approval statuses are included.",
+  "departments": ["panchayat", "revenue", "water_resources", "rural_development", "forest", "environment"],
+  "facts": {
+    "structure_type": {"type": "str"},
+    "impounding": {"type": "bool", "description": "structure stores water behind it (check dam, percolation tank)"},
+    "on_stream": {"type": "bool"},
+    "land_categories": {"type": "list", "description": "ownership categories of affected parcels (M17)"},
+    "land_status": {"type": "str"},
+    "env_overlaps": {"type": "list", "description": "environmental categories overlapped or within buffer (M16)"},
+    "executing_agency": {"type": "str", "description": "e.g. panchayat, water_resources, rural_development (project input)"},
+    "funding_scheme": {"type": "str", "description": "e.g. MGNREGS (project input)"}
+  },
+  "rules": [
+    {
+      "id": "TN-FOREST-LAND", "status": "unverified_template",
+      "title": "Use of forest land for the proposed works",
+      "department": "forest", "officer_designation": "District Forest Officer (verify)",
+      "jurisdiction": {"state": "Tamil Nadu", "level": "district", "approval_level": "state / central (verify)"},
+      "applicability": {"any": [{"fact": "land_categories", "op": "contains", "value": "forest"},
+                                {"fact": "env_overlaps", "op": "contains", "value": "forest"}]},
+      "required_documents": [
+        {"id": "forest-proposal", "name": "Proposal for use of forest land (format as prescribed by the department)"},
+        {"id": "forest-map", "name": "Map showing the forest area affected"}
+      ],
+      "official_source": {"instrument": "Forest (Conservation) Act, 1980, as amended (Van (Sanrakshan Evam Samvardhan) Adhiniyam, 1980)", "section": null, "url": null},
+      "effective_from": "2026-12-23", "depends_on": [],
+      "notes": "Whether water-conservation works inside forest are a non-forest purpose must be confirmed by the Forest Department."
+    },
+    {
+      "id": "TN-PROTECTED-AREA", "status": "unverified_template",
+      "title": "Works in or near a sanctuary or national park",
+      "department": "forest", "officer_designation": "Chief Wildlife Warden / wildlife authority (verify)",
+      "jurisdiction": {"state": "Tamil Nadu", "level": "state"},
+      "applicability": {"any": [{"fact": "env_overlaps", "op": "contains", "value": "protected_area"}]},
+      "required_documents": [{"id": "pa-application", "name": "Application describing the works and their location"}],
+      "official_source": {"instrument": "Wild Life (Protection) Act, 1972", "section": null, "url": null},
+      "effective_from": "2026-12-23", "depends_on": [], "notes": null
+    },
+    {
+      "id": "TN-WETLAND", "status": "unverified_template",
+      "title": "Works affecting a notified wetland",
+      "department": "environment", "officer_designation": "State Wetland Authority (verify)",
+      "jurisdiction": {"state": "Tamil Nadu", "level": "state"},
+      "applicability": {"any": [{"fact": "env_overlaps", "op": "contains", "value": "wetland"}]},
+      "required_documents": [{"id": "wetland-note", "name": "Description of works and wetland affected"}],
+      "official_source": {"instrument": "Wetlands (Conservation and Management) Rules, 2017", "section": null, "url": null},
+      "effective_from": "2026-12-23", "depends_on": [], "notes": "Applies to notified wetlands; confirm notification status."
+    },
+    {
+      "id": "TN-COASTAL", "status": "unverified_template",
+      "title": "Works in a Coastal Regulation Zone",
+      "department": "environment", "officer_designation": "State Coastal Zone Management Authority (verify)",
+      "jurisdiction": {"state": "Tamil Nadu", "level": "state"},
+      "applicability": {"any": [{"fact": "env_overlaps", "op": "contains", "value": "coastal_regulation"}]},
+      "required_documents": [{"id": "crz-map", "name": "Location shown on the approved Coastal Zone Management Plan"}],
+      "official_source": {"instrument": "Coastal Regulation Zone Notification, 2019", "section": null, "url": null},
+      "effective_from": "2026-12-23", "depends_on": [], "notes": null
+    },
+    {
+      "id": "TN-PRIVATE-LAND", "status": "unverified_template",
+      "title": "Use of private land (consent, purchase or acquisition)",
+      "department": "revenue", "officer_designation": "Revenue Divisional Officer / land acquisition authority (verify)",
+      "jurisdiction": {"state": "Tamil Nadu", "level": "district"},
+      "applicability": {"any": [{"fact": "land_categories", "op": "contains", "value": "private"}]},
+      "required_documents": [
+        {"id": "owner-consent", "name": "Written consent or agreement of each landowner (if by consent)"},
+        {"id": "revenue-records", "name": "Current revenue records of affected survey numbers"}
+      ],
+      "official_source": {"instrument": "Right to Fair Compensation and Transparency in Land Acquisition, Rehabilitation and Resettlement Act, 2013 (if acquisition is used)", "section": null, "url": null},
+      "effective_from": "2026-12-23", "depends_on": [], "notes": "The route (consent, purchase, acquisition) must be decided by the competent authority."
+    },
+    {
+      "id": "TN-GOVT-LAND", "status": "unverified_template",
+      "title": "Use of government land",
+      "department": "revenue", "officer_designation": "Tahsildar (verify)",
+      "jurisdiction": {"state": "Tamil Nadu", "level": "taluk"},
+      "applicability": {"any": [{"fact": "land_categories", "op": "contains", "value": "government"}]},
+      "required_documents": [{"id": "govt-land-records", "name": "Revenue records showing the land classification"}],
+      "official_source": {"instrument": null, "section": null, "url": null},
+      "effective_from": "2026-12-23", "depends_on": [],
+      "notes": "Official source not entered: an authorised revenue officer must supply the applicable order or rule."
+    },
+    {
+      "id": "TN-PANCHAYAT", "status": "unverified_template",
+      "title": "Panchayat / Gram Sabha approval for works on community land or by the Panchayat",
+      "department": "panchayat", "officer_designation": "Village Panchayat / Block Development Officer (verify)",
+      "jurisdiction": {"state": "Tamil Nadu", "level": "village"},
+      "applicability": {"any": [{"fact": "land_categories", "op": "contains", "value": "community"},
+                                {"fact": "executing_agency", "op": "==", "value": "panchayat"}]},
+      "required_documents": [{"id": "panchayat-resolution", "name": "Panchayat / Gram Sabha resolution"}],
+      "official_source": {"instrument": "Tamil Nadu Panchayats Act, 1994", "section": null, "url": null},
+      "effective_from": "2026-12-23", "depends_on": [], "notes": null
+    },
+    {
+      "id": "TN-WRD-STREAM", "status": "unverified_template",
+      "title": "Water Resources Department consultation for structures on streams or water bodies",
+      "department": "water_resources", "officer_designation": "Executive Engineer, Water Resources Department (verify)",
+      "jurisdiction": {"state": "Tamil Nadu", "level": "division"},
+      "applicability": {"any": [{"fact": "impounding", "op": "==", "value": true},
+                                {"fact": "env_overlaps", "op": "contains", "value": "water_body"}]},
+      "required_documents": [
+        {"id": "site-plan", "name": "Site plan and cross-section of the structure"},
+        {"id": "hydrology-note", "name": "Catchment and design-flood note"}
+      ],
+      "official_source": {"instrument": null, "section": null, "url": null},
+      "effective_from": "2026-12-23", "depends_on": ["TN-GOVT-LAND", "TN-PRIVATE-LAND", "TN-FOREST-LAND"],
+      "notes": "Official source not entered. Dependencies are a suggested sequence (land first), to be confirmed."
+    },
+    {
+      "id": "TN-RD-MGNREGS", "status": "unverified_template",
+      "title": "Works executed under MGNREGS",
+      "department": "rural_development", "officer_designation": "Block Development Officer (verify)",
+      "jurisdiction": {"state": "Tamil Nadu", "level": "block"},
+      "applicability": {"any": [{"fact": "funding_scheme", "op": "==", "value": "MGNREGS"}]},
+      "required_documents": [{"id": "gram-sabha-approval", "name": "Gram Sabha approval of the work"},
+                             {"id": "estimate", "name": "Work estimate"}],
+      "official_source": {"instrument": "Mahatma Gandhi National Rural Employment Guarantee Act, 2005", "section": null, "url": null},
+      "effective_from": "2026-12-23", "depends_on": ["TN-PANCHAYAT"],
+      "notes": "Scheme procedures (sanctions, estimates) must be confirmed against current guidelines."
+    }
+  ]
+}

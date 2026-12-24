@@ -1,0 +1,80 @@
+{
+  "project list": {
+    "n": 10,
+    "p50_ms": 6.5,
+    "p95_ms": 7.4,
+    "max_ms": 8.8
+  },
+  "layer list": {
+    "n": 10,
+    "p50_ms": 10.2,
+    "p95_ms": 16.7,
+    "max_ms": 25.3
+  },
+  "candidate layer (all)": {
+    "n": 10,
+    "p50_ms": 65.3,
+    "p95_ms": 71.5,
+    "max_ms": 73.7
+  },
+  "watersheds": {
+    "n": 10,
+    "p50_ms": 13.1,
+    "p95_ms": 15.1,
+    "max_ms": 15.4
+  },
+  "latest MCDA": {
+    "n": 10,
+    "p50_ms": 10.0,
+    "p95_ms": 12.6,
+    "max_ms": 13.2
+  },
+  "permit dashboard": {
+    "n": 10,
+    "p50_ms": 17.4,
+    "p95_ms": 26.3,
+    "max_ms": 34.4
+  },
+  "documents": {
+    "n": 10,
+    "p50_ms": 12.2,
+    "p95_ms": 13.6,
+    "max_ms": 15.0
+  },
+  "cost estimates": {
+    "n": 10,
+    "p50_ms": 26.1,
+    "p95_ms": 34.3,
+    "max_ms": 50.1
+  },
+  "portfolio runs": {
+    "n": 10,
+    "p50_ms": 8.7,
+    "p95_ms": 10.0,
+    "max_ms": 11.0
+  },
+  "3D model (GLB)": {
+    "n": 10,
+    "p50_ms": 36.1,
+    "p95_ms": 46.1,
+    "max_ms": 1249.5
+  },
+  "DPR export (PDF)": {
+    "n": 10,
+    "p50_ms": 681.2,
+    "p95_ms": 790.4,
+    "max_ms": 1008.0
+  },
+  "assistant: compare sites": {
+    "n": 3,
+    "p50_ms": 41.9,
+    "p95_ms": 41.9,
+    "max_ms": 55.3
+  },
+  "assistant: budget plan": {
+    "n": 3,
+    "p50_ms": 74.1,
+    "p95_ms": 74.1,
+    "max_ms": 304.7
+  }
+}
